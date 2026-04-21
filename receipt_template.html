@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Receipt</title>
+
+<style>
+
+@page{
+    size:80mm auto;
+    margin:2mm;
+}
+
+body{
+    width:76mm;
+    font-family: monospace;
+    font-size:11px;
+    margin:0 auto;
+    color:#000;
+}
+
+.center{
+    text-align:center;
+}
+
+.logo{
+    width:60px;
+    margin-bottom:3px;
+}
+
+.header-title{
+    font-size:14px;
+    font-weight:bold;
+}
+
+.subtitle{
+    font-size:9px;
+}
+
+.contact{
+    font-size:9px;
+}
+
+hr{
+    border:none;
+    border-top:1px dashed #000;
+    margin:4px 0;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+td{
+    padding:2px 0;
+    font-size:11px;
+}
+
+.fee-table th,
+.fee-table td{
+    border-bottom:1px dashed #000;
+    padding:2px;
+    text-align:right;
+    font-size:11px;
+}
+
+.fee-table th:first-child,
+.fee-table td:first-child{
+    text-align:left;
+}
+
+.qr-box{
+    text-align:center;
+    margin-top:5px;
+}
+
+.footer-note{
+    text-align:center;
+    font-size:9px;
+    margin-top:6px;
+    border-top:1px dashed #000;
+    padding-top:3px;
+}
+
+.signature-area{
+    margin-top:10px;
+    font-size:10px;
+    text-align:center;
+}
+
+.sign-line{
+    border-top:1px solid #000;
+    width:90px;
+    margin:10px auto 2px auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="center">
+
+<img src="{{logo_src}}" class="logo">
+
+<div class="header-title">R.V.S. PUBLIC SCHOOL</div>
+<div class="subtitle">(Affiliated to UP Board, Prayagraj)</div>
+<div class="subtitle">Azadnagar, Jalalabad, Shahjahanpur (U.P.)</div>
+<div class="contact">Phone: 9026434888, 9451105777</div>
+
+</div>
+
+<hr>
+
+<table>
+
+<tr>
+<td><b>Receipt No:</b></td>
+<td style="text-align:right">{{receipt_no}}</td>
+</tr>
+
+<tr>
+<td><b>Date:</b></td>
+<td style="text-align:right">{{receipt_date}}</td>
+</tr>
+
+<tr>
+<td><b>Adm No:</b></td>
+<td style="text-align:right">{{admission_no}}</td>
+</tr>
+
+<tr>
+<td><b>Class:</b></td>
+<td style="text-align:right">{{class_sec}}</td>
+</tr>
+
+<tr>
+<td><b>Name:</b></td>
+<td style="text-align:right">{{student_name}}</td>
+</tr>
+
+<tr>
+<td><b>Father:</b></td>
+<td style="text-align:right">{{father_name}}</td>
+</tr>
+
+</table>
+
+<hr>
+
+<table class="fee-table">
+
+<thead>
+<tr>
+<th>Particular</th>
+<th>Amt</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody>
+
+{{fee_rows}}
+
+<tr>
+<td colspan="2" style="text-align:right"><b>Total</b></td>
+<td><b>₹ {{total_amount}}</b></td>
+</tr>
+
+</tbody>
+
+</table>
+
+<p><b>Amount in words:</b><br>{{amount_words}} Only</p>
+
+<p><b>Narration:</b> {{narration}}</p>
+
+<div class="qr-box">
+<img src="{{qr_src}}" width="100">
+</div>
+
+<div class="signature-area">
+<div class="sign-line"></div>
+Accountant
+</div>
+
+<div class="footer-note">
+Computer Generated Receipt
+</div>
+
+</body>
+</html>

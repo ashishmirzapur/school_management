@@ -1,0 +1,4 @@
+pyinstaller --clean --onefile --windowed --icon=src/icon.ico --add-data "src;src" --paths=. --collect-submodules . --collect-all customtkinter --collect-all reportlab --collect-all pandas run.py
+
+
+pyinstaller --clean --onefile --windowed --icon=src/icon.ico --add-data "src;src"  --add-data "src/logo.png;." --add-binary "C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe;." --paths=. --collect-submodules . --collect-all customtkinter --collect-all reportlab --collect-all pandas run.py
